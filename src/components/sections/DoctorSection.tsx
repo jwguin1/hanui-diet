@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { clinicDoctors, CLINIC_DOCTORS_URL, CLINIC_SCHEDULE_URL, KAKAO_CHAT_URL } from "@/lib/clinic";
+import { clinicDoctors, dietDoctors, CLINIC_DOCTORS_URL, CLINIC_SCHEDULE_URL, KAKAO_CHAT_URL } from "@/lib/clinic";
 import SectionTitle from "../SectionTitle";
 
 export default function DoctorSection() {
@@ -7,12 +7,12 @@ export default function DoctorSection() {
     <section id="diet-doctors" className="scroll-mt-16 bg-warm-50 py-16 md:py-24">
       <div className="max-w-5xl mx-auto px-4">
         <SectionTitle
-          title={`일산한의원 전체 의료진 ${clinicDoctors.length}명`}
-          description="이름을 누르면 약력과 진료 분야가 열립니다."
+          title={`다이어트 진료 담당 한의사 ${dietDoctors.length}명`}
+          description="아래 원장 모두 감비환을 처방합니다. 이름을 누르면 약력과 진료 분야를 볼 수 있습니다."
         />
 
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
-          {clinicDoctors.map((doc) => (
+          {dietDoctors.map((doc) => (
             <li key={doc.slug}>
               <a
                 href={`${CLINIC_DOCTORS_URL}#${doc.slug}`}
@@ -35,7 +35,7 @@ export default function DoctorSection() {
           ))}
         </ul>
         <p className="mt-7 text-center text-base leading-relaxed text-warm-700">
-          감비환 진료를 원하시면 방문 희망일을 알려주세요. 담당 원장의 진료 시간을 안내합니다.
+          원하는 원장님이 있다면 방문 날짜와 함께 카카오톡으로 알려주세요.
         </p>
         <div className="mt-3 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
           <a href={CLINIC_SCHEDULE_URL} className="inline-flex min-h-11 items-center rounded-full border border-cocoa-500 px-5 py-2 font-medium text-cocoa-700 hover:bg-paper">

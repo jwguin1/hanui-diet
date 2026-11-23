@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import { clinicDoctors, KAKAO_CHAT_URL, TELEHEALTH_FORM_URL } from "@/lib/clinic";
+import { dietDoctors, KAKAO_CHAT_URL, TELEHEALTH_FORM_URL } from "@/lib/clinic";
 
 const PRODUCT_IMAGE_SRC = "/images/product-gambihwan.png";
 
@@ -13,7 +13,7 @@ const hasProductImage = fs.existsSync(
 
 const METRICS = [
   { value: "9,000건+", label: "개원 이래 누적 처방" },
-  { value: `${clinicDoctors.length}명`, label: "본원 전체 한의사", href: "#diet-doctors" },
+  { value: `${dietDoctors.length}명`, label: "다이어트 진료 담당 한의사", href: "#diet-doctors" },
   { value: "비대면", label: "진료 가능" },
 ];
 
@@ -88,9 +88,13 @@ export default function HeroSection() {
           <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-sand-line pt-5">
             {METRICS.map((metric) => (
               <div key={metric.label} className="flex flex-col items-start">
-                <dt className="mt-1 text-sm text-cocoa-700">
+                <dt className="mt-1 break-keep text-sm text-cocoa-700">
                   {metric.href ? (
-                    <a href={metric.href} className="inline-flex min-h-11 items-start underline underline-offset-4">
+                    <a
+                      href={metric.href}
+                      aria-label={`${metric.label} ${metric.value} 보기`}
+                      className="inline-flex min-h-11 items-start underline underline-offset-4"
+                    >
                       {metric.label}
                     </a>
                   ) : metric.label}

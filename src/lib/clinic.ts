@@ -6,12 +6,21 @@ export const DIET_PROGRAM_URL = "https://www.ilsanhan.com/diet/program";
 export const KAKAO_CHAT_URL = "https://pf.kakao.com/_eXXun/chat";
 export const TELEHEALTH_FORM_URL = "https://forms.gle/x6ZoNh6zmnbpmsSAA";
 
-export const clinicDoctors = [
-  { name: "장경진", slug: "jang-kyungjin", image: "/images/doctor-1.JPG" },
-  { name: "남태훈", slug: "nam-taehoon", image: "/images/doctor-2.JPG" },
-  { name: "박건희", slug: "park-gunhee", image: "/images/doctor-3.png" },
-  { name: "강민석", slug: "kang-minseok", image: "/images/doctor-4.jpg" },
-  { name: "박동석", slug: "park-dongseok", image: "/images/doctor-5.png" },
-  { name: "이명주", slug: "lee-myungju", image: "/images/doctor-6.png" },
-  { name: "오서혜", slug: "oh-seohye", image: "/images/doctor-7.webp" },
+type ClinicDoctor = {
+  name: string;
+  slug: string;
+  image: string;
+  prescribesGambihwan: boolean;
+};
+
+export const clinicDoctors: ClinicDoctor[] = [
+  { name: "장경진", slug: "jang-kyungjin", image: "/images/doctor-1.JPG", prescribesGambihwan: true },
+  { name: "남태훈", slug: "nam-taehoon", image: "/images/doctor-2.JPG", prescribesGambihwan: true },
+  { name: "박건희", slug: "park-gunhee", image: "/images/doctor-3.png", prescribesGambihwan: true },
+  { name: "강민석", slug: "kang-minseok", image: "/images/doctor-4.jpg", prescribesGambihwan: true },
+  { name: "박동석", slug: "park-dongseok", image: "/images/doctor-5.png", prescribesGambihwan: true },
+  { name: "이명주", slug: "lee-myungju", image: "/images/doctor-6.png", prescribesGambihwan: true },
+  { name: "오서혜", slug: "oh-seohye", image: "/images/doctor-7.webp", prescribesGambihwan: true },
 ];
+
+export const dietDoctors = clinicDoctors.filter((doctor) => doctor.prescribesGambihwan);
