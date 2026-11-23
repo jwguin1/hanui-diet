@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { TELEHEALTH_FORM_URL } from "@/lib/clinic";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +32,7 @@ export default function Navigation() {
             후기
           </Link>
           <a
-            href="https://forms.gle/x6ZoNh6zmnbpmsSAA"
+            href={TELEHEALTH_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full bg-blush-300 px-4 py-1.5 text-[11px] lg:text-[13px] font-medium text-white transition-colors hover:bg-blush-500"
@@ -44,7 +45,8 @@ export default function Navigation() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden p-2 text-[#5F564D]"
-          aria-label="메뉴 열기"
+          aria-label={isOpen ? "메뉴 닫기" : "메뉴 열기"}
+          aria-expanded={isOpen}
         >
           <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
             {isOpen ? (
@@ -74,7 +76,7 @@ export default function Navigation() {
             후기
           </Link>
           <a
-            href="https://forms.gle/x6ZoNh6zmnbpmsSAA"
+            href={TELEHEALTH_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}

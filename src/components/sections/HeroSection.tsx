@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import { clinicDoctors, KAKAO_CHAT_URL, TELEHEALTH_FORM_URL } from "@/lib/clinic";
 
 const PRODUCT_IMAGE_SRC = "/images/product-gambihwan.png";
 
@@ -11,8 +12,8 @@ const hasProductImage = fs.existsSync(
 );
 
 const METRICS = [
-  { value: "9,000", label: "누적 처방" },
-  { value: "6명", label: "의료진" },
+  { value: "9,000건+", label: "개원 이래 누적 처방" },
+  { value: `${clinicDoctors.length}명`, label: "본원 전체 한의사", href: "#diet-doctors" },
   { value: "비대면", label: "진료 가능" },
 ];
 
@@ -62,12 +63,12 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-4 text-[13px] leading-[1.85] text-ink-600 lg:text-[15px]">
-            누적 9,000건의 처방 데이터로 정립한 다이어트 한약
+            일산한의원에서 식사 습관과 수면, 복용 중인 약을 살펴 감비환을 처방합니다.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href="https://forms.gle/x6ZoNh6zmnbpmsSAA"
+              href={TELEHEALTH_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center rounded-full bg-cocoa-500 px-6 py-3 text-[14px] font-medium text-cream transition-colors hover:bg-cocoa-700 sm:w-auto"
@@ -75,7 +76,7 @@ export default function HeroSection() {
               비대면 진료 신청
             </a>
             <a
-              href="https://pf.kakao.com/_eXXun"
+              href={KAKAO_CHAT_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center rounded-full border border-blush-300 px-5 py-3 text-[14px] font-medium text-blush-500 transition-colors hover:bg-blush-100 sm:w-auto"
@@ -84,13 +85,19 @@ export default function HeroSection() {
             </a>
           </div>
 
-          <dl className="mt-8 flex gap-8 border-t border-sand-line pt-5">
+          <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-sand-line pt-5">
             {METRICS.map((metric) => (
-              <div key={metric.label}>
-                <dt className="text-[20px] font-medium tabular-nums text-ink-900">
-                  {metric.value}
+              <div key={metric.label} className="flex flex-col items-start">
+                <dt className="mt-1 text-sm text-cocoa-700">
+                  {metric.href ? (
+                    <a href={metric.href} className="inline-flex min-h-11 items-start underline underline-offset-4">
+                      {metric.label}
+                    </a>
+                  ) : metric.label}
                 </dt>
-                <dd className="mt-1 text-[12px] text-ink-400">{metric.label}</dd>
+                <dd className="order-first text-xl font-medium tabular-nums text-ink-900">
+                  {metric.value}
+                </dd>
               </div>
             ))}
           </dl>

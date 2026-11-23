@@ -1,4 +1,5 @@
 import SectionTitle from "../SectionTitle";
+import { CLINIC_HOLIDAYS_URL, KAKAO_CHAT_URL } from "@/lib/clinic";
 
 export default function LocationSection() {
   return (
@@ -12,9 +13,9 @@ export default function LocationSection() {
             href="https://naver.me/IItclnGB"
             target="_blank"
             rel="noopener noreferrer"
-            className="block aspect-[16/9] md:aspect-[2/1] bg-sage-50 relative group hover:bg-sage-100 transition-colors"
+            className="group relative block bg-sage-50 transition-colors hover:bg-sage-100"
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+            <div className="flex flex-col items-center justify-center px-4 py-8 text-center md:py-12">
               <svg width="48" height="48" fill="none" stroke="currentColor" strokeWidth="1.5" className="mb-4 text-[#03C75A]">
                 <path d="M24 4C16 4 10 10 10 17c0 10 14 27 14 27s14-17 14-27c0-7-6-13-14-13z" />
                 <circle cx="24" cy="17" r="5" />
@@ -22,7 +23,6 @@ export default function LocationSection() {
               <p className="font-bold text-warm-800 text-lg mb-1">일산한의원</p>
               <p className="text-warm-600 text-sm mb-1">경기 고양시 일산동구 무궁화로 237</p>
               <p className="text-warm-600 text-sm mb-1">이마트 풍산점 3층</p>
-              <p className="text-warm-500 text-xs mb-4">경의중앙선 풍산역 2번 출구 도보 1분 · 이마트 4-7층 주차장 무료 3시간</p>
               <span className="inline-flex items-center gap-2 bg-[#03C75A] text-white px-5 py-2.5 rounded-full text-sm font-semibold group-hover:shadow-md transition-shadow">
                 <span className="w-5 h-5 bg-paper rounded flex items-center justify-center">
                   <span className="text-[#03C75A] font-bold text-[10px]">N</span>
@@ -84,8 +84,8 @@ export default function LocationSection() {
                     </svg>
                     주차
                   </h3>
-                  <p className="text-warm-600 text-sm">
-                    이마트 4·5·6·7층 주차장 · 무료주차 3시간
+                  <p className="text-warm-700 text-base leading-relaxed">
+                    이마트 4~7층에 주차하면 3시간 무료입니다. 엘리베이터로 3층에 내려 왼쪽 끝으로 오세요.
                   </p>
                 </div>
               </div>
@@ -100,27 +100,20 @@ export default function LocationSection() {
                   진료 시간
                 </h3>
                 <div className="bg-warm-50 rounded-xl p-5 space-y-3">
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-warm-700 font-semibold">월 ~ 금</span>
-                    <span className="text-warm-600">10:00 - 20:00</span>
+                  <div className="flex justify-between items-center gap-2 text-base text-warm-800">
+                    <span className="font-semibold">평일</span>
+                    <span>10:00–20:00</span>
                   </div>
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-warm-700 font-semibold">토 · 일</span>
-                    <span className="text-warm-600">10:00 - 16:00</span>
+                  <p className="text-sm text-warm-700">점심 13:00–14:00 · 접수 마감 19:30</p>
+                  <div className="flex justify-between items-center gap-2 border-t border-warm-200 pt-3 text-base text-warm-800">
+                    <span className="font-semibold">토·일·공휴일</span>
+                    <span>10:00–16:00</span>
                   </div>
-                  <div className="border-t border-warm-200 pt-3 space-y-2">
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-warm-500">점심시간 (평일)</span>
-                      <span className="text-warm-500">13:00 - 14:00</span>
-                    </div>
-                    <p className="text-sage-600 text-xs font-semibold">
-                      주말·공휴일은 점심시간 없이 진료
-                    </p>
-                  </div>
-                  <div className="border-t border-warm-200 pt-3">
-                    <p className="text-coral-500 text-xs font-semibold">
-                      매달 2·4번째 수요일 휴무 (이마트 풍산점 휴업일)
-                    </p>
+                  <p className="text-sm text-warm-700">점심시간 없이 진료 · 접수 마감 15:30</p>
+                  <div className="border-t border-warm-200 pt-3 text-base leading-relaxed text-warm-700">
+                    <p>매월 둘째·넷째 수요일과 설날·추석 당일은 휴진입니다.</p>
+                    <p className="mt-2">명절 당일에 쉬는 대신 가장 가까운 정기휴진 수요일에 진료합니다.</p>
+                    <a href={CLINIC_HOLIDAYS_URL} className="mt-1 inline-flex min-h-11 items-center font-medium text-cocoa-700 underline underline-offset-4">명절 휴진·대체 진료일 보기</a>
                   </div>
                 </div>
               </div>
@@ -140,7 +133,7 @@ export default function LocationSection() {
                 네이버 플레이스에서 길찾기
               </a>
               <a
-                href="https://pf.kakao.com/_eXXun"
+                href={KAKAO_CHAT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#FEE500] text-[#3C1E1E] px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#F5DC00] transition-colors"

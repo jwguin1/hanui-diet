@@ -6,11 +6,11 @@ import SectionTitle from "../SectionTitle";
 const faqs = [
   {
     q: "감비환은 어떤 약인가요?",
-    a: "감비환(減肥丸)은 체지방 분해를 돕고 기초대사량을 높여주는 한약입니다. 누적 9,000건의 처방 데이터를 바탕으로 가장 효율적인 비방을 정립하여 만들어졌습니다.",
+    a: "감비환은 일산한의원에서 체중 관리를 위해 처방하는 한약입니다. 첫 진료 때 식사량이 늘어난 시간대와 수면, 복용 중인 약을 살펴 처방과 복용량을 정합니다.",
   },
   {
     q: "부작용은 없나요?",
-    a: "천연 한약재를 사용하므로 합성 식욕억제제에 비해 부작용이 현저히 적습니다. 또한 1알 단위로 용량 조절이 가능하여, 몸에 불편함이 느껴지면 바로 조절할 수 있습니다.",
+    a: "복용 후 가슴이 두근거리거나 잠들기 어렵고 손이 떨리면 다음 복용 전에 한의원에 연락해 주세요. 원장이 증상을 듣고 용량을 줄이거나 처방을 바꿉니다. 고혈압·심장질환이 있거나 다른 약을 드신다면 첫 진료 때 알려주세요.",
   },
   {
     q: "수유 중에도 복용 가능한가요?",
@@ -18,15 +18,15 @@ const faqs = [
   },
   {
     q: "얼마나 빠질 수 있나요?",
-    a: "2개월 기준 평균 10% 전후의 감량을 목표로 합니다. 과체중인 경우에는 더 잘 빠지는 편이며, 정상체중에서 마른체중으로 가는 경우에는 2개월 7% 감량을 목표로 합니다. 무리한 단기 감량보다 건강하고 지속 가능한 다이어트를 지향합니다.",
+    a: "첫 진료 때 현재 체중과 최근 체중 변화, 생활 리듬을 바탕으로 목표를 함께 정합니다. 이후 체중 추이와 식사량을 보며 감량 속도와 복용 계획을 조절합니다.",
   },
   {
     q: "운동을 못 해도 효과가 있나요?",
-    a: "네, 운동 없이도 효과를 보실 수 있습니다. 다만 가벼운 산책 정도의 활동을 병행하시면 더 좋은 결과를 얻을 수 있습니다.",
+    a: "운동할 시간이 적다면 평소 식사 시간과 간식, 수면부터 살펴봅니다. 출퇴근길 걷기처럼 일상에서 꾸준히 할 수 있는 활동을 골라 계획을 짭니다.",
   },
   {
     q: "요요가 오지 않나요?",
-    a: "감비환은 단순히 살을 빼는 것이 아니라 체질 자체를 개선하기 때문에 요요가 적습니다. 또한 감량 후 요요 관리 프로그램을 통해 체중을 유지할 수 있도록 돕습니다.",
+    a: "목표 체중에 가까워지면 원장과 복용을 줄이거나 마칠 시점을 정합니다. 감량 중에 잘 맞았던 식사 습관과 활동을 유지하고, 체중이 다시 오를 때 조정할 점도 함께 짚습니다.",
   },
   {
     q: "비용은 얼마인가요?",
@@ -46,10 +46,13 @@ export default function FAQSection() {
           {faqs.map((faq, i) => (
             <div key={i} className="bg-paper rounded-2xl shadow-sm overflow-hidden">
               <button
+                type="button"
+                aria-expanded={openIndex === i}
+                aria-controls={`diet-faq-answer-${i}`}
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full p-5 md:p-6 flex items-center justify-between text-left"
               >
-                <span className="font-semibold text-warm-800 text-sm md:text-base pr-4">
+                <span className="font-semibold text-warm-800 text-base pr-4">
                   {faq.q}
                 </span>
                 <svg
@@ -66,10 +69,12 @@ export default function FAQSection() {
                 </svg>
               </button>
               <div
+                id={`diet-faq-answer-${i}`}
+                aria-hidden={openIndex !== i}
                 className={`accordion-content ${openIndex === i ? "open" : ""}`}
               >
                 <div className="px-5 md:px-6 pb-5 md:pb-6">
-                  <p className="text-warm-600 text-sm md:text-base leading-relaxed">
+                  <p className="text-warm-700 text-base leading-relaxed">
                     {faq.a}
                   </p>
                 </div>

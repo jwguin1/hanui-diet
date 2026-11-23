@@ -1,3 +1,5 @@
+import { TELEHEALTH_FORM_URL } from "@/lib/clinic";
+
 export default function TelehealthSection() {
   return (
     <section className="py-14 md:py-20 bg-gradient-to-r from-coral-500 to-coral-600">
@@ -19,7 +21,7 @@ export default function TelehealthSection() {
           아래 구글 폼을 작성하시면 원하는 시간에 비대면 진료를 받으실 수 있습니다.
         </p>
         <a
-          href="https://forms.gle/x6ZoNh6zmnbpmsSAA"
+          href={TELEHEALTH_FORM_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-3 bg-paper text-coral-600 font-bold px-8 py-4 rounded-full text-lg hover:bg-warm-50 transition-colors shadow-lg hover:shadow-xl"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { KAKAO_CHAT_URL } from "@/lib/clinic";
 
 const CIRCLE =
   "flex h-10 w-10 items-center justify-center rounded-full bg-blush-300 text-white shadow-md transition-colors hover:bg-blush-500 md:h-11 md:w-11";
@@ -34,7 +35,7 @@ export default function FloatingQuickLinks() {
 
       {/* 카카오톡 상담 */}
       <a
-        href="https://pf.kakao.com/_eXXun"
+        href={KAKAO_CHAT_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="카카오톡으로 상담하기"

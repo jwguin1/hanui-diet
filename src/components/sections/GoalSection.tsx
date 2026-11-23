@@ -2,57 +2,18 @@ import SectionTitle from "../SectionTitle";
 
 export default function GoalSection() {
   return (
-    <section className="py-20 md:py-28 bg-warm-100">
-      <div className="max-w-4xl mx-auto px-4">
-        <SectionTitle
-          subtitle="감량 목표"
-          title="현실적인 목표를 알려드립니다"
-          description="무리한 단기간 다이어트가 아닌, 건강하고 지속 가능한 감량을 지향합니다."
-        />
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* 과체중 */}
-          <div className="bg-paper rounded-2xl p-6 md:p-8 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-coral-100 flex items-center justify-center">
-                <span className="text-coral-500 font-bold text-lg">A</span>
-              </div>
-              <h3 className="text-lg font-bold text-warm-800">과체중인 경우</h3>
-            </div>
-            <p className="text-3xl md:text-4xl font-bold text-coral-500 mb-2">
-              ~10% <span className="text-lg text-warm-500 font-normal">감량</span>
-            </p>
-            <p className="text-warm-600 text-sm leading-relaxed">
-              2개월 기준 체중의 평균 10% 전후 감량을 목표로 합니다. 과체중인 경우 비교적 잘 빠지는 편입니다.
-            </p>
+    <section className="bg-warm-100 px-4 py-16 md:py-20">
+      <div className="mx-auto max-w-4xl">
+        <SectionTitle title="얼마나, 어느 속도로 감량할까요?" />
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl bg-paper p-6 md:p-8">
+            <h3 className="text-lg font-bold text-warm-800">처음 목표를 정할 때</h3>
+            <p className="mt-2 text-base leading-relaxed text-warm-700">최근 체중이 언제부터 변했는지, 야식이나 수면 부족이 잦았는지 살핍니다. 현재 체중과 건강 상태를 바탕으로 무리 없이 이어갈 목표를 정합니다.</p>
           </div>
-
-          {/* 정상체중 → 마른체중 */}
-          <div className="bg-paper rounded-2xl p-6 md:p-8 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center">
-                <span className="text-sage-600 font-bold text-lg">B</span>
-              </div>
-              <h3 className="text-lg font-bold text-warm-800">정상 → 마른체중</h3>
-            </div>
-            <p className="text-3xl md:text-4xl font-bold text-sage-600 mb-2">
-              ~7% <span className="text-lg text-warm-500 font-normal">감량</span>
-            </p>
-            <p className="text-warm-600 text-sm leading-relaxed">
-              정상체중에서 마른체중으로 가는 경우, 2개월 기준 7% 감량을 목표로 합니다.
-            </p>
+          <div className="rounded-2xl bg-paper p-6 md:p-8">
+            <h3 className="text-lg font-bold text-warm-800">목표 체중에 가까워질 때</h3>
+            <p className="mt-2 text-base leading-relaxed text-warm-700">체중 추이와 식사 습관을 보며 복용을 줄이거나 마칠 시점을 정합니다. 평소 생활에서 유지할 식사 시간과 활동량도 함께 맞춥니다.</p>
           </div>
-        </div>
-
-        <div className="mt-8 bg-sage-50 rounded-2xl p-6 md:p-8 text-center">
-          <p className="text-sage-700 font-semibold text-lg mb-2">
-            건강하고 지속 가능한 감량
-          </p>
-          <p className="text-warm-600 text-sm leading-relaxed">
-            무리한 단기간 다이어트가 아닌, 요요 없이 유지할 수 있는
-            <br className="hidden md:block" />
-            건강한 감량을 목표로 합니다.
-          </p>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { clinicDoctors, CLINIC_SCHEDULE_URL, KAKAO_CHAT_URL } from "@/lib/clinic";
 
 export default function Footer() {
   return (
@@ -35,6 +36,9 @@ export default function Footer() {
               <Link href="/consult" className="hover:text-blush-300 transition-colors">
                 상담신청
               </Link>
+              <a href={CLINIC_SCHEDULE_URL} className="hover:text-blush-300 transition-colors">
+                본원 전체 의료진 {clinicDoctors.length}명 · 진료시간표
+              </a>
               <a
                 href="https://www.ilsanhan.com/"
                 target="_blank"
@@ -62,7 +66,7 @@ export default function Footer() {
                 네이버 플레이스
               </a>
               <a
-                href="https://pf.kakao.com/_eXXun"
+                href={KAKAO_CHAT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#FEE500] text-[#3C1E1E] px-4 py-2 rounded-full text-sm font-medium hover:bg-[#F5DC00] transition-colors w-fit"

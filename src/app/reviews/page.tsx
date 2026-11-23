@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import SectionTitle from "@/components/SectionTitle";
 import { naverReviews } from "@/components/sections/ReviewSection";
 
-export const metadata: Metadata = {
-  title: "후기 | 일산감비환 - 일산한의원 다이어트",
-  description:
-    "일산감비환 복용 후기. 네이버 플레이스에 등록된 실제 후기를 확인하세요.",
-};
+export const metadata = pageMetadata(
+  "/reviews",
+  "일산감비환 복용 후기 | 일산한의원",
+  "일산감비환 복용 후기를 읽고 네이버 플레이스에서 일산한의원 방문 후기를 확인하세요.",
+);
 
 export default function ReviewsPage() {
   return (

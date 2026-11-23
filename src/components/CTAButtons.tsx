@@ -1,3 +1,5 @@
+import { KAKAO_CHAT_URL, TELEHEALTH_FORM_URL } from "@/lib/clinic";
+
 interface CTAButtonsProps {
   variant?: "default" | "large";
 }
@@ -8,7 +10,7 @@ export default function CTAButtons({ variant = "default" }: CTAButtonsProps) {
   return (
     <div className={`flex flex-col sm:flex-row gap-3 ${isLarge ? "gap-4" : ""}`}>
       <a
-        href="https://forms.gle/x6ZoNh6zmnbpmsSAA"
+        href={TELEHEALTH_FORM_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex items-center justify-center gap-2 bg-coral-500 text-white font-bold rounded-full hover:bg-coral-600 transition-colors ${
@@ -21,7 +23,7 @@ export default function CTAButtons({ variant = "default" }: CTAButtonsProps) {
         비대면 진료 신청
       </a>
       <a
-        href="https://pf.kakao.com/_eXXun"
+        href={KAKAO_CHAT_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex items-center justify-center gap-2 bg-[#FEE500] text-[#3C1E1E] font-bold rounded-full hover:bg-[#F5DC00] transition-colors ${

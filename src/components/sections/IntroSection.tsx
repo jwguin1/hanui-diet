@@ -1,4 +1,5 @@
 import SectionTitle from "../SectionTitle";
+import { DIET_PROGRAM_URL } from "@/lib/clinic";
 
 export default function IntroSection() {
   return (
@@ -6,7 +7,7 @@ export default function IntroSection() {
       <div className="max-w-4xl mx-auto px-4">
         <SectionTitle
           subtitle="일산감비환이란?"
-          title="일산감비환은 어떻게 만들어졌나요?"
+          title="일산한의원은 감비환을 어떻게 처방하나요?"
         />
 
         <div className="space-y-6">
@@ -16,9 +17,9 @@ export default function IntroSection() {
                 1
               </div>
               <div>
-                <h3 className="text-lg font-bold text-warm-800 mb-2">누적 9,000건의 처방 데이터 축적</h3>
+                <h3 className="text-lg font-bold text-warm-800 mb-2">개원 이래 누적 처방 9,000건 이상</h3>
                 <p className="text-warm-600 leading-relaxed">
-                  일산한의원은 오랜 기간 다이어트 한약을 처방하며 방대한 양의 임상 데이터를 축적해왔습니다.
+                  2023년 개원 이후 일산한의원에서 집계한 다이어트 한약 처방 건수입니다.
                 </p>
               </div>
             </div>
@@ -30,9 +31,9 @@ export default function IntroSection() {
                 2
               </div>
               <div>
-                <h3 className="text-lg font-bold text-warm-800 mb-2">임상 데이터 기반 최적의 비방 정립</h3>
+                <h3 className="text-lg font-bold text-warm-800 mb-2">식사와 수면부터 살피는 처방</h3>
                 <p className="text-warm-600 leading-relaxed">
-                  수많은 임상 데이터를 분석하여 다이어트에 가장 효율적인 비방을 정립했습니다.
+                  식욕이 커지는 시간과 생활 리듬을 확인해 식단 관리를 이어갈 방법을 찾습니다.
                 </p>
               </div>
             </div>
@@ -44,9 +45,9 @@ export default function IntroSection() {
                 3
               </div>
               <div>
-                <h3 className="text-lg font-bold text-warm-800 mb-2">그 결과, 일산감비환 탄생</h3>
+                <h3 className="text-lg font-bold text-warm-800 mb-2">몸의 반응에 맞춘 복용량</h3>
                 <p className="text-warm-600 leading-relaxed">
-                  축적된 노하우와 데이터가 만들어낸 특효 처방, 일산감비환이 탄생했습니다.
+                  처음 정한 양으로 복용한 뒤 식사량과 잠이 어떻게 달라졌는지 살펴 복용량을 조정합니다.
                 </p>
               </div>
             </div>
@@ -54,12 +55,9 @@ export default function IntroSection() {
         </div>
 
         <div className="mt-10 bg-sage-50 rounded-2xl p-6 md:p-8 text-center">
-          <p className="text-sage-700 font-bold text-xl md:text-2xl mb-2">
-            일산, 고양시, 파주에서 가장 많이 처방되는 다이어트 한약
-          </p>
-          <p className="text-warm-600">
-            누적 9,000건의 처방이 증명하는 일산감비환의 효과
-          </p>
+          <a href={DIET_PROGRAM_URL} className="inline-flex min-h-11 items-center text-base font-semibold text-cocoa-700 underline underline-offset-4">
+            본원 다이어트 진료 과정과 비용 보기
+          </a>
         </div>
       </div>
     </section>
