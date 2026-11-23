@@ -8,7 +8,7 @@ export default function DoctorSection() {
       <div className="max-w-5xl mx-auto px-4">
         <SectionTitle
           title={`일산한의원 전체 의료진 ${clinicDoctors.length}명`}
-          description="원장님을 선택하면 본원 약력과 진료 분야를 볼 수 있습니다."
+          description="이름을 누르면 약력과 진료 분야가 열립니다."
         />
 
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">

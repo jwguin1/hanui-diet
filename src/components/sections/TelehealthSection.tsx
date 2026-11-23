@@ -16,9 +16,7 @@ export default function TelehealthSection() {
           비대면 진료가 가능합니다
         </h2>
         <p className="text-white/80 text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
-          일산한의원은 비대면 진료가 가능합니다.
-          <br />
-          아래 구글 폼을 작성하시면 원하는 시간에 비대면 진료를 받으실 수 있습니다.
+          간편접수 양식에 연락처와 통화하기 편한 시간을 남겨주세요.
         </p>
         <a
           href={TELEHEALTH_FORM_URL}

@@ -22,7 +22,7 @@ export default function SectionTitle({
         {title}
       </h2>
       {description && (
-        <p className="mt-3 text-warm-600 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+        <p className="mx-auto mt-3 max-w-2xl break-keep text-base leading-relaxed text-warm-700 md:text-lg">
           {description}
         </p>
       )}
