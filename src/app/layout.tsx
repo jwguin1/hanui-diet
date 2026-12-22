@@ -19,8 +19,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="pt-16 font-sans antialiased">
         <Navigation />
         <aside aria-label="다이어트 진료 변경 안내" className="bg-cocoa-700 px-5 py-4 text-center text-sm leading-6 text-cream [word-break:keep-all] md:text-base">
-          <strong>2026년 12월 22일(화) 이후 비대면 다이어트 진료를 중단했습니다.</strong>
-          <p>다이어트 진료와 감비환 처방을 원하시면 일산한의원으로 방문해 주세요.</p>
+          <strong>비대면 다이어트 진료 종료 안내</strong>
+          <p className="mx-auto mt-1 max-w-2xl [text-wrap:balance]">정부의 비대면 진료 정책이 바뀌면서 일산한의원은 2026년 12월 22일(화) 이후 다이어트 진료와 감비환 처방을 대면으로만 진행합니다.</p>
+          <p className="mt-2">멀리 계신 분들께 불편을 드려 죄송합니다.</p>
+          <p className="[text-wrap:balance]">오시기 전에 전화나 카카오톡으로 편하게 연락 주세요. 진료 가능한 시간을 안내해 드릴게요.</p>
         </aside>
         {children}
         <Footer />
