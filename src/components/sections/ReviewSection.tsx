@@ -34,14 +34,6 @@ export const naverReviews = [
     photoCount: 4,
   },
   {
-    nickname: "sun**",
-    label: "예약 후 방문",
-    date: "2024.11 방문",
-    text: "둘째 출산하고 1년 넘게 안 빠지던 살을 드디어 잡았네요. 75키로에서 두 달 만에 67키로로 8kg 감량. 주변 엄마들한테 다 추천하고 다닙니다. 비대면 진료도 가능해서 멀리 살아도 부담 없었어요. 약 받으러만 가면 되니까.",
-    reviewCount: 6,
-    photoCount: 0,
-  },
-  {
     nickname: "joy**",
     label: "예약 없이 이용",
     date: "2024.10 방문",

@@ -10,7 +10,7 @@ export const metadata = pageMetadata(
 
 export default function ReviewsPage() {
   return (
-    <main className="pt-16">
+    <main>
       <section className="py-16 md:py-24 bg-warm-50">
         <div className="max-w-4xl mx-auto px-4">
           <SectionTitle

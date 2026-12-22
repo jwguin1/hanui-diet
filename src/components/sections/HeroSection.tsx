@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import Link from "next/link";
 import Image from "next/image";
-import { dietDoctors, KAKAO_CHAT_URL, TELEHEALTH_FORM_URL } from "@/lib/clinic";
+import { dietDoctors, KAKAO_CHAT_URL } from "@/lib/clinic";
 
 const PRODUCT_IMAGE_SRC = "/images/product-gambihwan.png";
 
@@ -14,12 +15,11 @@ const hasProductImage = fs.existsSync(
 const METRICS = [
   { value: "9,000건+", label: "개원 이래 누적 처방" },
   { value: `${dietDoctors.length}명`, label: "다이어트 진료 담당 한의사", href: "#diet-doctors" },
-  { value: "비대면", label: "진료 가능" },
 ];
 
 export default function HeroSection() {
   return (
-    <section className="bg-cream pt-16">
+    <section className="bg-cream">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
         {/* 제품 이미지 — 모바일에서는 최상단, 데스크톱에서는 우측 */}
         {/* lg 미만에서는 정사각 블록이 화면을 다 차지하지 않도록 폭을 제한한다 */}
@@ -67,25 +67,23 @@ export default function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={TELEHEALTH_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/consult"
               className="inline-flex w-full items-center justify-center rounded-full bg-cocoa-500 px-6 py-3 text-[14px] font-medium text-cream transition-colors hover:bg-cocoa-700 sm:w-auto"
             >
-              비대면 진료 신청
-            </a>
+              방문 예약 안내
+            </Link>
             <a
               href={KAKAO_CHAT_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center rounded-full border border-blush-300 px-5 py-3 text-[14px] font-medium text-blush-500 transition-colors hover:bg-blush-100 sm:w-auto"
             >
-              카카오톡 상담
+              카카오톡 예약 문의
             </a>
           </div>
 
-          <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-sand-line pt-5">
+          <dl className="mt-8 grid grid-cols-2 gap-3 border-t border-sand-line pt-5">
             {METRICS.map((metric) => (
               <div key={metric.label} className="flex flex-col items-start">
                 <dt className="mt-1 break-keep text-sm text-cocoa-700">

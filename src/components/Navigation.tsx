@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { TELEHEALTH_FORM_URL } from "@/lib/clinic";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,14 +30,12 @@ export default function Navigation() {
           >
             후기
           </Link>
-          <a
-            href={TELEHEALTH_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/consult"
             className="rounded-full bg-blush-300 px-4 py-1.5 text-[11px] lg:text-[13px] font-medium text-white transition-colors hover:bg-blush-500"
           >
-            상담신청
-          </a>
+            방문 예약 안내
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -75,15 +72,13 @@ export default function Navigation() {
           >
             후기
           </Link>
-          <a
-            href={TELEHEALTH_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/consult"
             onClick={() => setIsOpen(false)}
             className="block py-3 text-[13px] font-medium text-blush-500"
           >
-            상담신청
-          </a>
+            방문 예약 안내
+          </Link>
         </div>
       )}
     </nav>

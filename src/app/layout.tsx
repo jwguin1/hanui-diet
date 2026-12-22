@@ -9,15 +9,19 @@ import { pageMetadata } from "@/lib/site-metadata";
 export const metadata: Metadata = pageMetadata(
   "/",
   "일산감비환 · 다이어트 한약 진료 | 일산한의원",
-  `일산한의원에서 다이어트 진료를 맡은 한의사 ${dietDoctors.length}명 모두 감비환을 처방합니다. 원장별 진료 요일과 비용, 이마트 풍산점 3층 방문 안내와 비대면 진료 신청 방법을 확인하세요.`,
+  `일산한의원에서 다이어트 진료를 맡은 한의사 ${dietDoctors.length}명 모두 감비환을 처방합니다. 원장별 진료 요일과 비용, 이마트 풍산점 3층으로 오시는 길을 확인하세요.`,
 );
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
       <head><meta name="format-detection" content="telephone=no" /></head>
-      <body className="font-sans antialiased">
+      <body className="pt-16 font-sans antialiased">
         <Navigation />
+        <aside aria-label="다이어트 진료 변경 안내" className="bg-cocoa-700 px-5 py-4 text-center text-sm leading-6 text-cream [word-break:keep-all] md:text-base">
+          <strong>2026년 12월 22일(화) 이후 비대면 다이어트 진료를 중단했습니다.</strong>
+          <p>다이어트 진료와 감비환 처방을 원하시면 일산한의원으로 방문해 주세요.</p>
+        </aside>
         {children}
         <Footer />
         <FloatingQuickLinks />

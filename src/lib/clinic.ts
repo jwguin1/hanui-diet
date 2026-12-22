@@ -4,7 +4,6 @@ export const CLINIC_SCHEDULE_URL = CLINIC_DOCTORS_URL + "#weekly-schedule";
 export const CLINIC_HOLIDAYS_URL = "https://www.ilsanhan.com/contact#holiday-schedule";
 export const DIET_PROGRAM_URL = "https://www.ilsanhan.com/diet/program";
 export const KAKAO_CHAT_URL = "https://pf.kakao.com/_eXXun/chat";
-export const TELEHEALTH_FORM_URL = "https://forms.gle/x6ZoNh6zmnbpmsSAA";
 
 type ClinicDoctor = {
   name: string;

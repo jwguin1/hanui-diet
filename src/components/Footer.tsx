@@ -34,7 +34,7 @@ export default function Footer() {
                 후기
               </Link>
               <Link href="/consult" className="hover:text-blush-300 transition-colors">
-                상담신청
+                방문 예약 안내
               </Link>
               <a href={CLINIC_SCHEDULE_URL} className="hover:text-blush-300 transition-colors">
                 본원 전체 의료진 {clinicDoctors.length}명 · 진료시간표

@@ -1,5 +1,4 @@
 import HeroSection from "@/components/sections/HeroSection";
-import TelehealthSection from "@/components/sections/TelehealthSection";
 import EmpathySection from "@/components/sections/EmpathySection";
 import IntroSection from "@/components/sections/IntroSection";
 import CompareSection from "@/components/sections/CompareSection";
@@ -18,7 +17,6 @@ export default function Home() {
   return (
     <main>
       <HeroSection />
-      <TelehealthSection />
       <EmpathySection />
       <IntroSection />
       <CompareSection />
