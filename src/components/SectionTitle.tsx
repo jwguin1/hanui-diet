@@ -1,6 +1,7 @@
 interface SectionTitleProps {
   subtitle?: string;
   title: string;
+  as?: "h1" | "h2";
   description?: string;
   align?: "center" | "left";
 }
@@ -8,6 +9,7 @@ interface SectionTitleProps {
 export default function SectionTitle({
   subtitle,
   title,
+  as: Heading = "h2",
   description,
   align = "center",
 }: SectionTitleProps) {
@@ -18,9 +20,9 @@ export default function SectionTitle({
           {subtitle}
         </p>
       )}
-      <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-warm-900 leading-snug text-balance">
+      <Heading className="text-2xl md:text-3xl lg:text-4xl font-bold text-warm-900 leading-snug text-balance">
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className="mx-auto mt-3 max-w-2xl break-keep text-base leading-relaxed text-warm-700 md:text-lg">
           {description}

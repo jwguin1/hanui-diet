@@ -14,6 +14,7 @@ export default function ReviewsPage() {
       <section className="py-16 md:py-24 bg-warm-50">
         <div className="max-w-4xl mx-auto px-4">
           <SectionTitle
+            as="h1"
             subtitle="복용 후기"
             title="일산감비환을 경험한 분들의 이야기"
             description="네이버 플레이스에 등록된 실제 후기입니다"
